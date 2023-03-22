@@ -13,3 +13,9 @@ GITHUB_TOKEN=yourtokengoeshere yarn dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+
+
+## Alpha
+
+You can view the app here: http://commits.cwdev.match.corp/
