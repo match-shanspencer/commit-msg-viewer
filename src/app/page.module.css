@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 50%;
+  min-height: 50%;
   width: 100%;
   position: fixed;
 }
@@ -16,8 +16,8 @@
   padding: 48px;
   background: linear-gradient(134.39deg, #ea4c89 -6.16%, #4d44c6 85.98%);
   font-size: 16px;
-  width: 80%;
-  height: 60%;
+  min-width: 80%;
+  min-height: 60%;
   color: white;
   border-radius: var(--borderRadius6);
 }
