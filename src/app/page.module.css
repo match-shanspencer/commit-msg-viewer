@@ -37,10 +37,11 @@
 }
 
 .navigation select {
-  padding: 8px;
+  padding: var(--space2);
   background: rgba(0, 0, 0, 0.2);
   background-blend-mode: overlay;
   border-radius: 4px;
+  color: white;
 }
 
 .buttons {
