@@ -1,0 +1,52 @@
+:root {
+  --backgroundColor1: #e0e0e0;
+  --backgroundColor2: #efefef;
+  --foregroundColor: #151414;
+
+  --borderRadius1: 4px;
+  --borderRadius3: 12px;
+  --borderRadius6: 24px;
+
+  --space1: 4px;
+  --space2: 8px;
+  --space3: 12px;
+  --space4: 16px;
+  --space5: 20px;
+  --space5: 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --backgroundColor1: #202020;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  color: var(--foregroundColor);
+  background: var(--backgroundColor1);
+  font-family: system-ui, sans-serif, "Helvetica Neue", Helvetica, Arial,
+    sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    color-scheme: dark;
+  }
+}
