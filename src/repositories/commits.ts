@@ -2,15 +2,18 @@ import github from "../utils/github/github";
 import memcache from "../utils/cache/memcache";
 import { CommitsPaginationsResults } from "../types";
 
-const GIT_OWNER = "Match";
-const GIT_REPO = "CoreWeb";
+const GIT_OWNER = process.env.GIT_OWNER;
+const GIT_REPO = process.env.GIT_REPO;
 
 const timeNow = new Date();
 const timeOneMonthsAgo = new Date(timeNow.setMonth(timeNow.getMonth() - 1));
 // const timeTwoWeeksAgo = new Date(timeNow.setDate(timeNow.getDate() - 14));
 // const timeOneWeekAgo = new Date(timeNow.setDate(timeNow.getDate() - 7));
 
-export async function getCommitsFromGithubAsync(repo = GIT_REPO) {
+export async function getCommitsFromGithubAsync(
+  repo = GIT_REPO,
+  owner = GIT_OWNER
+) {
   const cacheKey = `commits-${repo}`;
 
   const commitsFromCache = memcache.get<CommitsPaginationsResults>(cacheKey);
@@ -22,7 +25,7 @@ export async function getCommitsFromGithubAsync(repo = GIT_REPO) {
   const results = await github.paginate<CommitsPaginationsResults[0]>(
     "/repos/{owner}/{repo}/commits",
     {
-      owner: GIT_OWNER,
+      owner: owner,
       repo: repo,
       since: timeOneMonthsAgo.toISOString(),
     }
